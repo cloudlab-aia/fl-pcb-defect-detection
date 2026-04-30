@@ -1,53 +1,38 @@
-# Federated Learning for PCB Defect Detection
+# Federated Learning for PCB Defect Detection using YOLO
 
-This repository contains the implementation of a federated learning framework for PCB defect detection using YOLO-based models.
+This repository contains the implementation of a distributed learning system for PCB defect detection based on Federated Learning and YOLO models.
 
-## Overview
+## Motivation
 
-Automatic defect detection in printed circuit boards (PCBs) is a key task in industrial quality control. Traditional approaches rely on centralized datasets, which are often not feasible due to privacy, ownership, and infrastructure constraints.
+In industrial environments, defect detection models often require large amounts of visual data. However, data centralization is not always feasible due to privacy, ownership, and infrastructure constraints.
 
-This project explores the use of **Federated Learning (FL)** as an alternative, enabling collaborative model training without sharing raw data.
+This project explores Federated Learning as an alternative to centralized training.
 
 ## Experimental Setup
 
-Three training schemes are evaluated:
+Three training strategies are evaluated:
 
-- **Centralized training** (baseline)
-- **Federated training (FedAvg)**
-- **Local isolated training**
+* **Centralized training** (upper-bound performance)
+* **Federated Learning (FedAvg)** using Flower
+* **Local isolated training**
 
-All experiments are conducted using the same dataset and evaluation protocol.
+All models are evaluated on a common global test set.
+
+## Project Structure
+
+* `src/federated/` → Federated Learning implementation (Flower)
+* `src/centralized/` → Centralized and local training scripts
+* `configs/` → Dataset configuration files
+* `weights/` → Model checkpoints (ignored)
+* `outputs/` → Training results (ignored)
+
+## Requirements
+
+```
+pip install -r requirements.txt
+```
 
 ## Dataset
 
-The experiments are based on the **PCB Defect Dataset**, which includes annotated images for six defect classes:
-
-- mouse_bite
-- spur
-- missing_hole
-- short
-- open_circuit
-- spurious_copper
-
-## Model
-
-- YOLO-based object detection model (Ultralytics)
-- Same configuration across all experiments for fair comparison
-
-## Metrics
-
-Performance is evaluated using:
-
-- Precision
-- Recall
-- F1-score
-- mAP50
-- mAP50-95
-
-## Results
-
-The results show that:
-
-- Centralized training achieves the highest performance
-- Federated learning provides competitive results without data centralization
-- Federated models outperform isolated local training
+PCB Defect Dataset:
+https://www.kaggle.com/datasets/norbertelter/pcb-defect-dataset
