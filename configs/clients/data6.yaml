@@ -1,0 +1,14 @@
+path: /workspace/src/federated_learning/yolo-app/yolo_app/datasets/pcb-defect-dataset_1/
+train: train/images
+val: val/images
+test: test/images
+
+nc: 6
+
+names:
+  0: mouse_bite
+  1: spur
+  2: missing_hole
+  3: short
+  4: open_circuit
+  5: spurious_copper

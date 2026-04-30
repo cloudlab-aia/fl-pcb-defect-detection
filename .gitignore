@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project outputs and model weights
+weights/*
+!weights/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+
+runs/
+*.pt
+*.pth
+*.onnx
+
+# Dataset folders
+datasets/
+data/
